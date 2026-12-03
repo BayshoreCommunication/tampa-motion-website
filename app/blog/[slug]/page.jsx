@@ -1,5 +1,5 @@
 import React from "react";
-import Head from "next/head";
+import BlogComingSoon from "@/components/blog/BlogComingSoon";
 import PageHeroSection from "@/components/shared/PageHeroSection";
 import GetAllPostData from "@/lib/GetBlogDataAction";
 import ScrollMotionEffect from "@/components/motion/ScrollMotionEffect";
@@ -49,10 +49,14 @@ function truncateText(text, wordLimit) {
   return text;
 }
 
+export const revalidate = 60;
+
 export async function generateMetadata({ params }) {
   const blogPostData = await GetAllPostData();
 
-  const blogDetails = blogPostData?.data?.find(
+  if (blogPostData === null) return { title: "Blog | Tampa Motion", description: "Coming soon." };
+
+  const blogDetails = blogPostData.find(
     (blogs) => blogs.slug === params.slug
   );
 
@@ -82,7 +86,9 @@ export async function generateMetadata({ params }) {
 }
 
 const Page = async ({ params }) => {
-  const blogPostData = await GetAllPostData().then((res) => res.data);
+  const blogPostData = await GetAllPostData();
+
+  if (blogPostData === null) return <BlogComingSoon />;
 
   const blogDetails = blogPostData?.find((blogs) => blogs.slug === params.slug);
 
