@@ -18,7 +18,7 @@ const PageHeroSection: React.FC<PageHeroSectionProps> = ({
   };
 
   return (
-    <div className="relative w-full h-[320px] md:h-[380px]">
+    <div className="relative w-full">
       <Image
         className="absolute object-cover bg-bottom w-full h-full"
         src="/assets/about/heropagebg.jpg"
@@ -27,10 +27,10 @@ const PageHeroSection: React.FC<PageHeroSectionProps> = ({
         priority
       />
 
-      <div className="relative flex flex-col items-center justify-center w-full h-full pt-14 lg:pt-20">
+      <div className="relative flex flex-col items-center justify-center w-full min-h-[320px] md:min-h-[380px] pt-16 md:pt-24">
         <div className="container py-10 md:py-14">
           <ScrollMotionEffect {...animationProps}>
-            <h1 className="text-[30px] md:text-[55px] font-bold text-black md:text-left text-center leading-snug md:leading-tight">
+            <h1 className="text-[30px] md:text-[42px] lg:text-[55px] font-bold text-black md:text-left text-center leading-snug md:leading-tight">
               {title}
             </h1>
           </ScrollMotionEffect>

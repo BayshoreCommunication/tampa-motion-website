@@ -1,3 +1,5 @@
+export const patientGuidePath = "/resources/pots-and-hypermobility";
+
 export type SiteConfig = typeof siteConfig;
 
 export const siteConfig = {
@@ -37,6 +39,7 @@ export const siteConfig = {
       },
     ],
     quick_links: [
+      { title: "POTS and Hypermobility Guide", slug: patientGuidePath },
       {
         title: "About Us",
         slug: "/about",

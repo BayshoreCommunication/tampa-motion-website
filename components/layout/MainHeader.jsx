@@ -16,6 +16,7 @@ import { usePathname } from "next/navigation";
 
 import Image from "next/image";
 
+import { patientGuidePath } from "@/config/site";
 import { serviceMenu, insuranceMenu } from "@/config/serviceData";
 
 const MainHeader = () => {
@@ -49,6 +50,7 @@ const MainHeader = () => {
       { title: "About", slug: "/about" },
       { title: "Services", slug: "/services" },
 
+      { title: "Resources", slug: patientGuidePath },
       { title: "Blog", slug: "/blog" },
       { title: "Testimonials", slug: "/testimonials" },
       { title: "Contact Us", slug: "/contact" },
@@ -61,6 +63,7 @@ const MainHeader = () => {
       { title: "About", slug: "/about" },
       { title: "Services", slug: "/services" },
       { title: "Insurance Coverage", slug: "/#" },
+      { title: "Resources", slug: patientGuidePath },
       { title: "Blog", slug: "/blog" },
       { title: "Contact Us", slug: "/contact" },
     ],
@@ -77,17 +80,19 @@ const MainHeader = () => {
 
   useEffect(() => {
     const dynamicNav = document.querySelector(".dynamicNav");
-    var prevstate = window.scrollY;
-    window.onscroll = () => {
-      var currentState = window.scrollY;
-      if (currentState < prevstate) {
-        dynamicNav.style.top = "0";
-      } else {
-        dynamicNav.style.top = "-200px";
-      }
-      prevstate = currentState;
+    let previousScroll = window.scrollY;
+
+    dynamicNav.style.top = "0";
+    const updateHeader = () => {
+      const currentScroll = window.scrollY;
+      dynamicNav.style.top =
+        currentScroll <= 0 || currentScroll < previousScroll ? "0" : "-200px";
+      previousScroll = currentScroll;
     };
-  });
+
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    return () => window.removeEventListener("scroll", updateHeader);
+  }, [pathname]);
 
   return (
     <section className={"relative z-50"}>

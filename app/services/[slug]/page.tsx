@@ -1,6 +1,8 @@
 import PageHeroSection from "@/components/shared/PageHeroSection";
 import type { Metadata, ResolvingMetadata } from "next";
 import { servicesSlug } from "@/config/serviceData.js";
+import Link from "next/link";
+import { patientGuidePath } from "@/config/site";
 import parse from "html-react-parser";
 import ScrollMotionEffect from "@/components/motion/ScrollMotionEffect";
 
@@ -112,6 +114,13 @@ const page = ({ params }: { params: { slug: string } }) => {
       <ScrollMotionEffect effect="fade-up" duration={1500}>
         <div className="container py-10 md:py-16">
           {parse(data?.description || "")}
+          {slug === "ehlers-danlos-syndrome" && (
+            <p className="mt-6">
+              <Link className="text-teal-800 underline" href={patientGuidePath}>
+                Read the POTS and Hypermobility Patient Guide
+              </Link>
+            </p>
+          )}
         </div>
       </ScrollMotionEffect>
     </article>
